@@ -1,0 +1,1955 @@
+/* ==========================================================================
+   1. CUSTOM FONTS, PALETTE & THEME VARIABLES
+      Palette: Smoky Black (#11120D), Olive Drab (#565449),
+               Bone (#D8CFBC), Floral White (#FFFBF4)
+
+   TABLE OF CONTENTS
+     1. Custom Fonts, Palette & Theme Variables
+     2. Reset & Responsive Wallpaper Stage
+     3. Desktop Title, Copyright & Shortcut Icons
+     4. Desktop Widgets (Music Player & Sticky Note)
+     5. Windows 11 Application Windows
+     6. Content Layouts Inside Windows
+     7. Start Menu, Taskbar, Modal & Toast
+     8. Fluent Motion & Micro-Animations
+     9. Responsive Mode (Tablet & Mobile)
+   ========================================================================== */
+@font-face {
+  font-family: "Perandory SemiCondensed";
+  src: url("assets/fonts/Perandory-SemiCondensed.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --font-sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-display:
+    "Perandory SemiCondensed", "Cormorant Garamond", Georgia, serif;
+
+  --smoky-black: #11120d;
+  --olive-drab: #565449;
+  --bone: #d8cfbc;
+  --floral-white: #fffbf4;
+
+  --theme-speed: 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Dark Mode (Default) */
+  --mica-window: rgba(24, 24, 19, 0.9);
+  --mica-titlebar: rgba(17, 18, 13, 0.96);
+  --mica-card: rgba(17, 18, 13, 0.5);
+  --mica-taskbar: rgba(17, 18, 13, 0.88);
+  --hover-surface: rgba(216, 207, 188, 0.14);
+  --wallpaper-tint: rgba(17, 18, 13, 0.44);
+  --app-bg-tint: rgba(17, 18, 13, 0.4);
+
+  --border-win: rgba(216, 207, 188, 0.2);
+  --border-card: rgba(216, 207, 188, 0.12);
+
+  --text-main: #fffbf4;
+  --text-sub: #d8cfbc;
+  --text-muted: #a39c8c;
+  --desktop-icon-text: #fffbf4;
+  --desktop-icon-shadow: 0 1px 4px rgba(17, 18, 13, 0.95);
+
+  --accent: #d8cfbc;
+  --accent-btn-bg: #d8cfbc;
+  --accent-btn-text: #11120d;
+  --accent-btn-hover: #fffbf4;
+  --accent-soft: rgba(216, 207, 188, 0.16);
+  --start-logo: #d8cfbc;
+
+  --status-ok: #b7c99e;
+  --status-err: #e07a5f;
+
+  --dot-matrix: rgba(216, 207, 188, 0.11);
+  --shadow-win: 0 22px 52px rgba(0, 0, 0, 0.65);
+  --radius-win: 12px;
+  --radius-sm: 8px;
+
+  --title-color: #1d1d17;
+  --title-shadow:
+    0 1px 14px rgba(216, 207, 188, 0.36), 0 0 3px rgba(216, 207, 188, 0.25);
+}
+
+/* Light Mode (Ultra-Low Glare, Relaxing Matte Bone & Olive Shade) */
+[data-theme="light"] {
+  --mica-window: rgba(164, 156, 138, 0.9);
+  --mica-titlebar: rgba(148, 140, 122, 0.94);
+  --mica-card: rgba(216, 207, 188, 0.3);
+  --mica-taskbar: rgba(154, 146, 128, 0.88);
+  --hover-surface: rgba(17, 18, 13, 0.12);
+  --wallpaper-tint: rgba(17, 18, 13, 0.3);
+  --app-bg-tint: rgba(176, 168, 148, 0.8);
+
+  --border-win: rgba(17, 18, 13, 0.24);
+  --border-card: rgba(17, 18, 13, 0.16);
+
+  --text-main: #11120d;
+  --text-sub: #1c1c16;
+  --text-muted: #26251e;
+  --desktop-icon-text: #fffbf4;
+  --desktop-icon-shadow: 0 1px 5px rgba(17, 18, 13, 0.95);
+
+  --accent: #26251e;
+  --accent-btn-bg: #3b3a30;
+  --accent-btn-text: #fffbf4;
+  --accent-btn-hover: #11120d;
+  --accent-soft: rgba(17, 18, 13, 0.12);
+  --start-logo: #11120d;
+
+  --status-ok: #1f3318;
+  --status-err: #7f2312;
+
+  --dot-matrix: rgba(17, 18, 13, 0.14);
+  --shadow-win: 0 18px 40px rgba(17, 18, 13, 0.3);
+
+  --title-color: #fffbf4;
+  --title-shadow:
+    0 4px 18px rgba(17, 18, 13, 0.85), 0 2px 6px rgba(17, 18, 13, 0.9),
+    0 0 2px rgba(17, 18, 13, 0.65);
+}
+
+/* ==========================================================================
+   2. RESET & RESPONSIVE WALLPAPER STAGE
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  background-color: var(--smoky-black);
+  min-height: 100dvh;
+  overflow: hidden;
+  line-height: 1.55;
+  transition:
+    color var(--theme-speed),
+    background-color var(--theme-speed);
+}
+
+[data-theme="light"] body {
+  background-color: var(--bone);
+}
+
+/* Wallpaper Image Layer */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image: url("assets/wallpaper-desktop.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/* Smoothly Transitioned Wallpaper Tint Layer */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--wallpaper-tint);
+  pointer-events: none;
+  transition: background-color var(--theme-speed);
+}
+
+@media (orientation: portrait) {
+  body::before {
+    background-image: url("assets/wallpaper-mobile.jpg");
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  background: var(--accent-btn-bg);
+  color: var(--accent-btn-text);
+  padding: 8px 14px;
+  border-radius: 6px;
+  z-index: 3000;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Keyboard focus indicator (shown only for keyboard navigation) */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.desktop-stage {
+  position: relative;
+  width: 100%;
+  height: calc(100dvh - 52px);
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ==========================================================================
+   3. DESKTOP TITLE, COPYRIGHT & SHORTCUT ICONS
+   ========================================================================== */
+.desktop-title {
+  position: absolute;
+  top: max(20px, calc(50% - 92px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.6vw, 3.2rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--title-color);
+  text-shadow: var(--title-shadow);
+  pointer-events: none;
+  white-space: nowrap;
+  transition:
+    color var(--theme-speed),
+    text-shadow var(--theme-speed);
+}
+
+.desktop-copyright {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  text-align: center;
+  padding: 6px 16px;
+  font-size: 0.76rem;
+  color: var(--text-sub);
+  background: var(--mica-window);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-win);
+  border-radius: 999px;
+  pointer-events: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--theme-speed),
+    border-color var(--theme-speed),
+    color var(--theme-speed);
+}
+
+.desktop-icons {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: grid;
+  grid-template-columns: 88px;
+  gap: 14px;
+  z-index: 5;
+}
+
+.desktop-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 6px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  text-align: center;
+  transition:
+    background-color 0.18s,
+    border-color 0.18s,
+    transform 0.15s;
+}
+
+.desktop-icon:hover {
+  background: var(--hover-surface);
+  border-color: var(--border-win);
+}
+
+.desktop-icon:active {
+  transform: scale(0.96);
+}
+
+.icon-label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--desktop-icon-text);
+  text-shadow: var(--desktop-icon-shadow);
+}
+
+.custom-desktop-icon {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(17, 18, 13, 0.35));
+}
+
+.custom-start-icon {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.custom-taskbar-icon {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.custom-mini-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+/* ==========================================================================
+   4. DESKTOP WIDGETS (CENTERED STICKY NOTE & TOP-RIGHT MUSIC PLAYER)
+   ========================================================================== */
+.desktop-widgets {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 44px;
+  gap: 14px;
+  z-index: 5;
+}
+
+.widget-card {
+  background: var(--mica-window);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-win);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 10px 26px rgba(17, 18, 13, 0.24);
+  transition:
+    transform 0.2s ease,
+    background-color var(--theme-speed),
+    border-color var(--theme-speed),
+    box-shadow var(--theme-speed);
+}
+
+.widget-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Spotify-Style Music Player Widget */
+.music-widget {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 196px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 5;
+}
+
+.music-cover-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--mica-card);
+}
+
+.music-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.music-cover-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+.music-cover-fallback[hidden] {
+  display: none;
+}
+.music-cover-fallback svg {
+  width: 38px;
+  height: 38px;
+}
+
+.music-fade {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 45%;
+  background: linear-gradient(to bottom, transparent, var(--mica-window));
+  pointer-events: none;
+  transition: background var(--theme-speed);
+}
+
+.music-info {
+  text-align: center;
+  padding: 0 4px;
+}
+
+.music-title-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  max-width: 100%;
+}
+
+.music-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.music-artist {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+/* Animated Equalizer Bars */
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  width: 0;
+  height: 11px;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    width 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.eq-bars.is-playing {
+  width: 10px;
+  opacity: 1;
+}
+
+.eq-bars span {
+  width: 2px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.eq-bars.is-playing span:nth-child(1) {
+  animation: eqBounce 0.7s ease-in-out infinite;
+}
+.eq-bars.is-playing span:nth-child(2) {
+  animation: eqBounce 0.55s ease-in-out 0.15s infinite;
+}
+.eq-bars.is-playing span:nth-child(3) {
+  animation: eqBounce 0.8s ease-in-out 0.3s infinite;
+}
+
+@keyframes eqBounce {
+  0%,
+  100% {
+    height: 3px;
+  }
+  50% {
+    height: 11px;
+  }
+}
+
+.music-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.music-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--border-card);
+  background: var(--mica-card);
+  color: var(--text-sub);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    transform 0.14s ease,
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.music-btn:hover {
+  background: var(--hover-surface);
+  color: var(--text-main);
+}
+
+.music-btn:active {
+  transform: scale(0.9);
+}
+
+.music-btn-play {
+  width: 34px;
+  height: 34px;
+  background: var(--accent-btn-bg);
+  border-color: var(--accent-btn-bg);
+  color: var(--accent-btn-text);
+}
+
+.music-btn-play:hover {
+  background: var(--accent-btn-hover);
+  border-color: var(--accent-btn-hover);
+  color: var(--accent-btn-text);
+}
+
+.music-btn svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.music-btn-play .icon-pause {
+  display: none;
+}
+
+.music-btn-play.is-playing .icon-play {
+  display: none;
+}
+
+.music-btn-play.is-playing .icon-pause {
+  display: block;
+}
+
+/* Sticky Note Widget */
+.sticky-note-widget {
+  width: max-content;
+  max-width: calc(100vw - 240px);
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sticky-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sticky-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  transition: color var(--theme-speed);
+}
+
+.sticky-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--accent);
+  opacity: 0.85;
+  transition: color var(--theme-speed);
+}
+
+.sticky-quote {
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.45;
+  font-style: italic;
+  white-space: nowrap;
+  color: var(--text-main);
+  padding-left: 10px;
+  border-left: 2px solid var(--border-win);
+  transition:
+    color var(--theme-speed),
+    border-color var(--theme-speed);
+}
+
+/* ==========================================================================
+   5. WINDOWS 11 APPLICATION WINDOWS
+   ========================================================================== */
+.windows-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.win11-window {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  pointer-events: auto;
+  width: min(840px, calc(100vw - 220px));
+  height: fit-content;
+  max-height: calc(100dvh - 96px);
+  display: none;
+  flex-direction: column;
+  background-color: var(--mica-window);
+  background-image: url("assets/app-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 1px solid var(--border-win);
+  border-radius: var(--radius-win);
+  box-shadow: var(--shadow-win);
+  overflow: hidden;
+  transform-origin: center center;
+  transition:
+    background-color var(--theme-speed),
+    border-color var(--theme-speed),
+    box-shadow var(--theme-speed);
+}
+
+/* Default stacking for app windows (script.js raises the focused one) */
+.windows-layer .win11-window {
+  z-index: 20;
+}
+
+.win11-window.is-open {
+  display: flex;
+}
+.win11-window.is-minimized {
+  display: none;
+}
+
+.win11-window.is-opening {
+  animation: winOpen 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.win11-window.is-minimizing {
+  display: flex;
+  pointer-events: none;
+  animation: winMinimize 0.18s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.win11-window.is-closing {
+  display: flex;
+  pointer-events: none;
+  animation: winClose 0.16s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.win11-window.mobile-pulse {
+  animation: mobileHighlight 0.65s ease;
+}
+
+/* Window Title Bar & Controls */
+.win-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding-left: 14px;
+  background: var(--mica-titlebar);
+  border-bottom: 1px solid var(--border-win);
+  cursor: grab;
+  user-select: none;
+  flex-shrink: 0;
+  transition:
+    background-color var(--theme-speed),
+    border-color var(--theme-speed);
+}
+
+.win-titlebar:active {
+  cursor: grabbing;
+}
+
+.win-title-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.win-title {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-sub);
+  transition: color var(--theme-speed);
+}
+
+.win-controls {
+  display: flex;
+  height: 100%;
+}
+
+.win-ctrl {
+  width: 44px;
+  height: 100%;
+  border: none;
+  background: transparent;
+  font-size: 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.15s,
+    color var(--theme-speed);
+}
+
+.win-ctrl:hover {
+  background: var(--hover-surface);
+}
+
+.btn-close:hover {
+  background: var(--status-err);
+  color: #fffbf4;
+}
+
+/* Shared Window Content: body, typography, cards & buttons */
+.win-body {
+  padding: 24px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  background-color: var(--app-bg-tint);
+  transition: background-color var(--theme-speed);
+}
+
+.win-h1 {
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  line-height: 1.2;
+  margin: 8px 0;
+}
+
+.win-h2 {
+  font-size: 1.25rem;
+  margin-bottom: 14px;
+}
+
+.win-lead {
+  font-size: 1rem;
+  margin-bottom: 10px;
+  color: var(--text-main);
+}
+
+.win-text {
+  font-size: 0.93rem;
+  color: var(--text-sub);
+  transition: color var(--theme-speed);
+}
+
+.win-text-sm {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  transition: color var(--theme-speed);
+}
+
+.accent-blue {
+  color: var(--accent);
+  transition: color var(--theme-speed);
+}
+
+.accent-green {
+  color: var(--status-ok);
+  transition: color var(--theme-speed);
+}
+
+.mica-card {
+  background: var(--mica-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  transition:
+    background-color var(--theme-speed),
+    border-color var(--theme-speed);
+}
+
+.win-btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--border-win);
+  background: var(--mica-card);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    background-color 0.2s,
+    border-color var(--theme-speed),
+    color var(--theme-speed);
+}
+
+.win-btn:hover {
+  background: var(--hover-surface);
+}
+
+.win-btn-primary {
+  background: var(--accent-btn-bg);
+  border-color: var(--accent-btn-bg);
+  color: var(--accent-btn-text);
+  font-weight: 600;
+}
+
+.win-btn-primary:hover {
+  background: var(--accent-btn-hover);
+  border-color: var(--accent-btn-hover);
+}
+
+.win-btn-sm {
+  padding: 4px 10px;
+  font-size: 0.78rem;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: color var(--theme-speed);
+}
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   6. CONTENT LAYOUTS INSIDE WINDOWS
+   ========================================================================== */
+/* About Window */
+#window-profile {
+  width: min(740px, calc(100vw - 220px));
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding: 22px 28px;
+  align-items: start;
+  background-size: 16px 16px;
+}
+
+.profile-card-left {
+  background: var(--mica-card);
+  border: 1px solid var(--border-win);
+  border-radius: 12px;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: 165px 1fr;
+  gap: 22px;
+  align-items: center;
+  transition:
+    background-color var(--theme-speed),
+    border-color var(--theme-speed);
+}
+
+.avatar-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.portrait-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  display: block;
+  border: none;
+  object-fit: cover;
+  object-position: center top;
+  box-shadow: 0 8px 20px rgba(17, 18, 13, 0.38);
+  transition: box-shadow var(--theme-speed);
+}
+
+.device-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.8rem;
+}
+
+.device-specs div {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  border-bottom: 1px solid var(--border-card);
+  padding-bottom: 5px;
+}
+
+.device-specs div:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.device-specs dt {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.device-specs dd {
+  font-weight: 500;
+  text-align: right;
+  line-height: 1.35;
+}
+
+.profile-main {
+  padding-top: 0;
+}
+
+.editorial-name {
+  font-size: clamp(1.5rem, 2.2vw, 1.95rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.editorial-name .accent-blue {
+  color: inherit;
+}
+
+.editorial-role {
+  font-size: 0.98rem;
+  color: var(--text-main);
+  margin-bottom: 14px;
+}
+
+.editorial-role em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.profile-main .win-text {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  max-width: none;
+}
+
+.quick-nav-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.pill-action {
+  border-radius: 999px;
+  padding: 8px 15px;
+  font-size: 0.82rem;
+}
+
+/* Skills */
+.skills-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.skills-cards h3 {
+  font-size: 0.96rem;
+  margin-bottom: 10px;
+}
+
+.pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pill-list li {
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--mica-window);
+  border: 1px solid var(--border-card);
+  font-size: 0.8rem;
+  color: var(--text-sub);
+  transition:
+    background-color var(--theme-speed),
+    border-color var(--theme-speed),
+    color var(--theme-speed);
+}
+
+/* Projects Explorer */
+.explorer-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.explorer-toolbar .win-h2 {
+  margin-bottom: 0;
+}
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-tab {
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-card);
+  background: var(--mica-card);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition:
+    background-color var(--theme-speed),
+    border-color var(--theme-speed),
+    color var(--theme-speed);
+}
+
+.filter-tab.active {
+  background: var(--accent-btn-bg);
+  border-color: var(--accent-btn-bg);
+  color: var(--accent-btn-text);
+  font-weight: 600;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 16px;
+}
+
+.project-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-card);
+  box-shadow: 0 10px 24px rgba(17, 18, 13, 0.28);
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    border-color var(--theme-speed);
+}
+
+.project-item:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-win);
+  box-shadow: 0 16px 32px rgba(17, 18, 13, 0.42);
+}
+
+.project-item.is-hidden {
+  display: none;
+}
+
+.proj-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: var(--mica-titlebar);
+  overflow: hidden;
+}
+
+.proj-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.project-item:hover .proj-thumb img {
+  transform: scale(1.03);
+}
+
+.proj-caption {
+  flex: 1;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 4px;
+  background: var(--mica-card);
+  color: var(--text-main);
+  border-top: 1px solid var(--border-card);
+  transition:
+    background-color var(--theme-speed),
+    color var(--theme-speed),
+    border-color var(--theme-speed);
+}
+
+.project-item:hover .proj-caption {
+  background: var(--mica-window);
+}
+
+.proj-caption h3 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Makes the entire card clickable while keeping valid HTML5 */
+.project-card-trigger {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.project-card-trigger::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.proj-subtitle {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  line-height: 1.35;
+  transition: color var(--theme-speed);
+}
+
+.proj-cat {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  transition:
+    background-color var(--theme-speed),
+    color var(--theme-speed);
+}
+
+/* Achievements & Campus Experience */
+.achievements-split {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.ach-column .win-h2 {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+}
+
+.achievement-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ach-card,
+.exp-card {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ach-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.ach-level {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+
+.ach-year {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.ach-card h3,
+.exp-card h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.ach-card em {
+  font-style: normal;
+  color: var(--text-sub);
+}
+
+/* Highlight badge (e.g. President's Lister) */
+.ach-badge {
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-card);
+  background: var(--accent-soft);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--accent);
+}
+
+/* Contact */
+.contact-split {
+  display: grid;
+  grid-template-columns: 0.95fr 1.2fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.copy-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.copy-box a {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.social-pills {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.win-pill {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-card);
+  background: var(--mica-window);
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+  transition:
+    background-color var(--theme-speed),
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.win-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.win-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.input-group label {
+  font-size: 0.82rem;
+  color: var(--text-sub);
+}
+
+.input-group input,
+.input-group textarea {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-win);
+  background: var(--mica-card);
+  outline: none;
+  transition:
+    background-color var(--theme-speed),
+    border-color 0.2s,
+    color var(--theme-speed);
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+  border-color: var(--accent);
+}
+
+.err-txt {
+  font-size: 0.75rem;
+  color: var(--status-err);
+  min-height: 14px;
+}
+
+/* ==========================================================================
+   7. WINDOWS 11 START MENU, TASKBAR, MODAL & TOAST
+   ========================================================================== */
+/* Start Menu */
+.start-menu {
+  position: fixed;
+  bottom: 62px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(460px, 94vw);
+  background: var(--mica-window);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid var(--border-win);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow-win);
+  z-index: 1500;
+  transition:
+    background-color var(--theme-speed),
+    border-color var(--theme-speed),
+    color var(--theme-speed);
+}
+.start-menu[hidden] {
+  display: none;
+}
+
+.start-search-wrap input {
+  width: 100%;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-win);
+  background: var(--mica-card);
+  margin-bottom: 16px;
+  outline: none;
+  transition:
+    background-color var(--theme-speed),
+    border-color 0.2s,
+    color var(--theme-speed);
+}
+.start-search-wrap input:focus {
+  border-color: var(--accent);
+}
+
+.start-section-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.start-apps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.start-app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 6px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.start-app:hover {
+  background: var(--hover-surface);
+}
+.start-app.is-hidden {
+  display: none;
+}
+
+.start-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-card);
+  font-size: 0.8rem;
+}
+
+.start-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Taskbar & System Tray */
+.win11-taskbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 52px;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  background: var(--mica-taskbar);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-top: 1px solid var(--border-win);
+  z-index: 1200;
+  transition:
+    background-color var(--theme-speed),
+    border-color var(--theme-speed),
+    color var(--theme-speed);
+}
+
+.taskbar-center {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: center;
+}
+
+.tb-btn,
+.tb-app {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.tb-btn:hover,
+.tb-app:hover {
+  background: var(--hover-surface);
+}
+
+.win11-logo {
+  width: 20px;
+  height: 20px;
+  fill: var(--start-logo);
+  transition:
+    fill var(--theme-speed),
+    transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tb-search-pill {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-win);
+  background: var(--mica-card);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  margin-right: 4px;
+  transition:
+    background-color var(--theme-speed),
+    border-color var(--theme-speed),
+    color var(--theme-speed);
+}
+.tb-search-pill svg {
+  width: 14px;
+  height: 14px;
+}
+
+.tb-indicator {
+  position: absolute;
+  bottom: 2px;
+  width: 6px;
+  height: 3px;
+  border-radius: 999px;
+  background: transparent;
+  transition:
+    width 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color var(--theme-speed);
+}
+
+.tb-app.is-open .tb-indicator {
+  background: var(--text-muted);
+  width: 8px;
+}
+
+.tb-app.active .tb-indicator {
+  background: var(--accent);
+  width: 16px;
+}
+
+.taskbar-right {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 10px;
+}
+
+.tb-tray-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color var(--theme-speed);
+}
+.tb-tray-btn:hover {
+  background: var(--hover-surface);
+}
+.tb-tray-btn svg {
+  width: 16px;
+  height: 16px;
+}
+[data-theme="dark"] .icon-moon {
+  display: none;
+}
+[data-theme="light"] .icon-sun {
+  display: none;
+}
+
+.tray-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+/* Modal & Toast */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 18, 13, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 2000;
+}
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-box {
+  position: static;
+  inset: auto;
+  margin: 0;
+  width: min(500px, 100%);
+  max-height: calc(100dvh - 40px);
+  display: flex;
+}
+
+.modal-highlights {
+  margin-top: 10px;
+  padding-left: 18px;
+  list-style: disc;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.84rem;
+  color: var(--text-sub);
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+#project-modal .win-h2 {
+  margin-top: 8px;
+  margin-bottom: 10px;
+}
+
+#project-modal .win-body > .win-text-sm {
+  margin-bottom: 4px;
+}
+
+#modal-desc {
+  margin-top: 14px;
+}
+
+.win-toast {
+  position: fixed;
+  bottom: 66px;
+  right: 16px;
+  background: var(--mica-window);
+  border: 1px solid var(--accent);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  box-shadow: var(--shadow-win);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition:
+    opacity 0.25s,
+    transform 0.25s,
+    background-color var(--theme-speed),
+    border-color var(--theme-speed);
+  z-index: 2100;
+}
+.win-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   8. WINDOWS 11 FLUENT MOTION & MICRO-ANIMATIONS
+   ========================================================================== */
+@keyframes winOpen {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes winMinimize {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.86) translateY(28px);
+  }
+}
+
+@keyframes winClose {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+@keyframes startMenuOpen {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(16px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes backdropFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes mobileHighlight {
+  0% {
+    border-color: var(--border-win);
+  }
+  40% {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+  }
+  100% {
+    border-color: var(--border-win);
+  }
+}
+
+/* Motion Hooks: start menu, modal & taskbar icon interactions */
+.start-menu:not([hidden]) {
+  animation: startMenuOpen 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.modal-backdrop:not([hidden]) {
+  animation: backdropFadeIn 0.2s ease forwards;
+}
+
+.modal-backdrop:not([hidden]) .modal-box {
+  animation: winOpen 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.modal-backdrop.is-closing {
+  pointer-events: none;
+  animation: backdropFadeOut 0.16s ease forwards;
+}
+
+.modal-backdrop.is-closing .modal-box {
+  animation: winClose 0.16s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.tb-app:hover .custom-taskbar-icon {
+  transform: translateY(-2px);
+}
+
+.tb-app:active .custom-taskbar-icon,
+.tb-btn:active .win11-logo {
+  transform: scale(0.84);
+}
+
+.open-detail-btn {
+  transition:
+    transform 0.15s ease,
+    color 0.18s ease;
+}
+.open-detail-btn:active {
+  transform: scale(0.95);
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   9. RESPONSIVE MODE (TABLET & MOBILE STACKED WINDOWS)
+   ========================================================================== */
+/* Tablet & Mobile: windows stack vertically instead of floating */
+@media (max-width: 1024px) {
+  body {
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: 58px;
+  }
+
+  .desktop-only {
+    display: none;
+  }
+
+  .desktop-stage {
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    padding: 16px 16px 8px;
+  }
+
+  .desktop-title,
+  .desktop-copyright {
+    position: static;
+    left: auto;
+    transform: none;
+    align-self: center;
+    white-space: normal;
+    max-width: 100%;
+  }
+
+  .desktop-icons {
+    position: static;
+    top: auto;
+    left: auto;
+    width: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 8px;
+  }
+
+  .desktop-widgets {
+    margin-top: 0;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .music-widget {
+    position: static;
+    top: auto;
+    right: auto;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: 64px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+  }
+
+  .music-cover-wrap {
+    width: 64px;
+    height: 64px;
+    border-radius: 8px;
+  }
+
+  .music-fade {
+    display: none;
+  }
+
+  .music-info {
+    text-align: left;
+    padding: 0;
+    min-width: 0;
+  }
+
+  .music-title-row {
+    justify-content: flex-start;
+  }
+
+  .music-controls {
+    margin-top: 0;
+    gap: 6px;
+  }
+
+  .sticky-note-widget {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    justify-content: center;
+  }
+
+  .sticky-quote {
+    white-space: normal;
+    overflow-wrap: break-word;
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .windows-layer {
+    position: static;
+    inset: auto;
+    pointer-events: auto;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* !important is intentional: it overrides the inline positions that
+     script.js sets while dragging windows on desktop. */
+  .windows-layer .win11-window {
+    position: static !important;
+    inset: auto !important;
+    margin: 0 !important;
+    transform: none !important;
+    width: 100% !important;
+    max-height: none;
+    display: flex !important;
+  }
+
+  .windows-layer .win-controls {
+    display: none;
+  }
+
+  .win-titlebar {
+    cursor: default;
+  }
+
+  #window-profile {
+    width: 100%;
+  }
+
+  .skills-cards,
+  .projects-grid,
+  .achievements-split,
+  .contact-split {
+    grid-template-columns: 1fr;
+  }
+
+  .win11-taskbar {
+    grid-template-columns: 1fr auto;
+  }
+
+  .taskbar-center {
+    justify-self: start;
+  }
+}
+
+/* Small Phones */
+@media (max-width: 560px) {
+  .profile-card-left {
+    grid-template-columns: 1fr;
+  }
+
+  .device-specs {
+    padding-top: 8px;
+    border-top: 1px solid var(--border-card);
+  }
+}

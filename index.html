@@ -1,0 +1,1150 @@
+<!doctype html>
+<!--
+  ==========================================================================
+  Hans Uriel V. Caga-anan — Windows 11 Inspired Portfolio
+  --------------------------------------------------------------------------
+  Files   : index.html (structure) · style.css (design) · script.js (behavior)
+  Layout  : 1. Head & fonts        5. Application windows (About, Skills,
+            2. Desktop stage          Projects, Achievements, Contact)
+            3. Desktop icons      6. Start menu
+            4. Desktop widgets    7. Taskbar, project modal & toast
+  ==========================================================================
+-->
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Windows 11 inspired portfolio website of Hans Uriel V. Caga-anan, 2nd-Year BSIT student."
+    />
+    <title>Hans Caga-anan &ndash; Portfolio</title>
+
+    <!-- Favicons: .ico for legacy browsers, PNG for tabs, Apple icon for iOS -->
+    <link rel="icon" href="assets/favicon/favicon.ico" sizes="48x48" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="assets/favicon/favicon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="assets/favicon/favicon-32.png"
+    />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+
+    <!-- Preload Custom Display Font & Load Google Fonts -->
+    <link
+      rel="preload"
+      href="assets/fonts/Perandory-SemiCondensed.otf"
+      as="font"
+      type="font/opentype"
+      crossorigin
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a href="#desktop-stage" class="skip-link">Skip to main content</a>
+
+    <!-- ================= WINDOWS 11 DESKTOP STAGE ================= -->
+    <main class="desktop-stage" id="desktop-stage">
+      <!-- DESKTOP TITLE -->
+      <p class="desktop-title">Hans&rsquo; Portfolio</p>
+
+      <!-- LEFT: DESKTOP SHORTCUT ICONS -->
+      <aside class="desktop-icons" aria-label="Desktop Shortcuts">
+        <button type="button" class="desktop-icon" data-open="window-profile">
+          <img
+            src="assets/icons/about.png"
+            alt=""
+            class="custom-desktop-icon"
+          />
+          <span class="icon-label">About</span>
+        </button>
+
+        <button type="button" class="desktop-icon" data-open="window-skills">
+          <img
+            src="assets/icons/skills.png"
+            alt=""
+            class="custom-desktop-icon"
+          />
+          <span class="icon-label">Skills</span>
+        </button>
+
+        <button type="button" class="desktop-icon" data-open="window-projects">
+          <img
+            src="assets/icons/projects.png"
+            alt=""
+            class="custom-desktop-icon"
+          />
+          <span class="icon-label">Projects</span>
+        </button>
+
+        <button
+          type="button"
+          class="desktop-icon"
+          data-open="window-achievements"
+        >
+          <img
+            src="assets/icons/achievements.png"
+            alt=""
+            class="custom-desktop-icon"
+          />
+          <span class="icon-label">Achievements</span>
+        </button>
+
+        <button type="button" class="desktop-icon" data-open="window-contact">
+          <img
+            src="assets/icons/contact.png"
+            alt=""
+            class="custom-desktop-icon"
+          />
+          <span class="icon-label">Contact</span>
+        </button>
+      </aside>
+
+      <!-- CENTER & TOP-RIGHT: DESKTOP WIDGETS -->
+      <aside class="desktop-widgets" aria-label="Desktop Widgets">
+        <!-- Spotify-Style Music Player Widget -->
+        <article class="widget-card music-widget" aria-label="Music Player">
+          <div class="music-cover-wrap">
+            <img
+              id="music-cover"
+              src="assets/cover-1.jpg"
+              alt="Album cover"
+              class="music-cover"
+            />
+            <div
+              class="music-cover-fallback"
+              id="music-cover-fallback"
+              aria-hidden="true"
+              hidden
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+              </svg>
+            </div>
+            <div class="music-fade" aria-hidden="true"></div>
+          </div>
+
+          <div class="music-info">
+            <div class="music-title-row">
+              <h2 id="music-title" class="music-title">Ivy</h2>
+              <span class="eq-bars" id="eq-bars" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </span>
+            </div>
+            <p id="music-artist" class="music-artist">
+              Frank Ocean &mdash; Blonde
+            </p>
+          </div>
+
+          <div class="music-controls">
+            <button
+              type="button"
+              id="music-prev"
+              class="music-btn"
+              aria-label="Previous track"
+              title="Previous"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"></path>
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              id="music-play"
+              class="music-btn music-btn-play"
+              aria-label="Play music"
+              title="Play / Pause"
+            >
+              <svg
+                class="icon-play"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M8 5v14l11-7z"></path>
+              </svg>
+              <svg
+                class="icon-pause"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path>
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              id="music-next"
+              class="music-btn"
+              aria-label="Next track"
+              title="Next"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"></path>
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Sticky Note Widget -->
+        <article
+          class="widget-card sticky-note-widget"
+          aria-label="Sticky Note"
+        >
+          <div class="sticky-header">
+            <span class="sticky-tag">STICKY NOTE</span>
+            <svg
+              class="sticky-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M12 20h9"></path>
+              <path
+                d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"
+              ></path>
+            </svg>
+          </div>
+          <blockquote class="sticky-quote">
+            &ldquo;Continuous improvement is better than delayed
+            perfection.&rdquo;
+          </blockquote>
+        </article>
+      </aside>
+
+      <!-- ================= WINDOWS 11 APPLICATION WINDOWS ================= -->
+      <div class="windows-layer">
+        <!-- WINDOW 1: ABOUT -->
+        <section
+          id="window-profile"
+          class="win11-window"
+          aria-labelledby="profile-heading"
+        >
+          <header class="win-titlebar">
+            <div class="win-title-left">
+              <img
+                src="assets/icons/about.png"
+                alt=""
+                class="custom-mini-icon"
+              />
+              <span class="win-title">About</span>
+            </div>
+            <div class="win-controls">
+              <button
+                type="button"
+                class="win-ctrl btn-close"
+                aria-label="Close About"
+                title="Close"
+              >
+                &times;
+              </button>
+            </div>
+          </header>
+
+          <div class="win-body profile-grid">
+            <!-- Left Column: Portrait & Student Specs -->
+            <aside class="profile-card-left">
+              <figure class="avatar-box">
+                <img
+                  src="assets/profile.jpg"
+                  alt="Hans Uriel V. Caga-anan"
+                  class="portrait-img"
+                />
+              </figure>
+
+              <dl class="device-specs">
+                <div>
+                  <dt>Degree</dt>
+                  <dd>BSIT (2nd Year)</dd>
+                </div>
+                <div>
+                  <dt>School</dt>
+                  <dd>
+                    Polytechnic University of the Philippines - San Pedro Campus
+                  </dd>
+                </div>
+                <div>
+                  <dt>City</dt>
+                  <dd>San Pedro, Laguna, PH</dd>
+                </div>
+                <div>
+                  <dt>Status</dt>
+                  <dd class="accent-green">Active Learner</dd>
+                </div>
+              </dl>
+            </aside>
+
+            <!-- Right Column: Intro & Quick Navigation Pills -->
+            <div class="profile-main">
+              <h1 id="profile-heading" class="win-h1 editorial-name">
+                Hi, I'm <span class="accent-blue">Hans Uriel V. Caga-anan</span>
+              </h1>
+
+              <p class="win-lead editorial-role">
+                An aspiring <em>Web Developer &amp; Systems Builder</em>
+              </p>
+
+              <p class="win-text">
+                I am a curious learner who enjoys discovering new ideas and
+                exploring unfamiliar things. I find satisfaction in
+                understanding how things work and learning how to create or
+                improve them myself. This curiosity is one of the reasons I
+                developed a strong interest in technology, as it constantly
+                gives me opportunities to apply what I have learned, not just in
+                this field, but also in other areas of life. I'm still early in
+                my journey, and I'm excited to keep growing through every
+                project I build.
+              </p>
+
+              <div class="quick-nav-btns">
+                <button
+                  type="button"
+                  class="win-btn win-btn-primary pill-action"
+                  data-open="window-projects"
+                >
+                  View Projects
+                </button>
+                <button
+                  type="button"
+                  class="win-btn pill-action"
+                  data-open="window-skills"
+                >
+                  My Skills
+                </button>
+                <button
+                  type="button"
+                  class="win-btn pill-action"
+                  data-open="window-achievements"
+                >
+                  Achievements
+                </button>
+                <button
+                  type="button"
+                  class="win-btn pill-action"
+                  data-open="window-contact"
+                >
+                  Contact Me
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- WINDOW 2: SKILLS -->
+        <section
+          id="window-skills"
+          class="win11-window"
+          aria-labelledby="skills-heading"
+        >
+          <header class="win-titlebar">
+            <div class="win-title-left">
+              <img
+                src="assets/icons/skills.png"
+                alt=""
+                class="custom-mini-icon"
+              />
+              <span class="win-title">Technical &amp; Soft Skills</span>
+            </div>
+            <div class="win-controls">
+              <button
+                type="button"
+                class="win-ctrl btn-close"
+                aria-label="Close Skills"
+                title="Close"
+              >
+                &times;
+              </button>
+            </div>
+          </header>
+
+          <div class="win-body">
+            <h2 id="skills-heading" class="win-h2">Skills &amp; Tech Stack</h2>
+            <div class="skills-cards">
+              <article class="mica-card">
+                <h3>Web &amp; Frontend</h3>
+                <ul class="pill-list">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                  <li>UI / UX Design</li>
+                </ul>
+              </article>
+
+              <article class="mica-card">
+                <h3>Programming &amp; Databases</h3>
+                <ul class="pill-list">
+                  <li>Python</li>
+                  <li>C#</li>
+                  <li>Java</li>
+                  <li>SQL</li>
+                  <li>MS Access</li>
+                </ul>
+              </article>
+
+              <article class="mica-card">
+                <h3>Tools &amp; Code Quality</h3>
+                <ul class="pill-list">
+                  <li>VS Code</li>
+                  <li>Git &amp; GitHub</li>
+                  <li>Prompt Engineering</li>
+                  <li>AI Tools (Claude and Gemini)</li>
+                  <li>Refactoring</li>
+                  <li>Error Handling</li>
+                  <li>Debugging &amp; QA</li>
+                </ul>
+              </article>
+
+              <article class="mica-card">
+                <h3>Soft Skills</h3>
+                <ul class="pill-list">
+                  <li>Team Collaboration</li>
+                  <li>Time Management</li>
+                  <li>Problem Solving</li>
+                  <li>Adaptability</li>
+                  <li>Continuous Learning</li>
+                  <li>Attention to Detail</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- WINDOW 3: PROJECTS -->
+        <section
+          id="window-projects"
+          class="win11-window"
+          aria-labelledby="projects-heading"
+        >
+          <header class="win-titlebar">
+            <div class="win-title-left">
+              <img
+                src="assets/icons/projects.png"
+                alt=""
+                class="custom-mini-icon"
+              />
+              <span class="win-title">File Explorer</span>
+            </div>
+            <div class="win-controls">
+              <button
+                type="button"
+                class="win-ctrl btn-close"
+                aria-label="Close Projects"
+                title="Close"
+              >
+                &times;
+              </button>
+            </div>
+          </header>
+
+          <div class="win-body explorer-shell">
+            <div class="explorer-toolbar">
+              <h2 id="projects-heading" class="win-h2">Projects</h2>
+              <div
+                class="filter-tabs"
+                role="group"
+                aria-label="Filter projects by category"
+              >
+                <button
+                  type="button"
+                  class="filter-tab active"
+                  data-filter="all"
+                >
+                  All
+                </button>
+                <button type="button" class="filter-tab" data-filter="web">
+                  Web Application
+                </button>
+                <button type="button" class="filter-tab" data-filter="software">
+                  Software
+                </button>
+              </div>
+            </div>
+
+            <div class="projects-grid">
+              <!-- Project 1: SalinDiwa -->
+              <article class="project-item project-tone-1" data-category="web">
+                <div class="proj-thumb">
+                  <img src="assets/project-1.jpg" alt="SalinDiwa preview" />
+                </div>
+                <div class="proj-caption">
+                  <h3>
+                    <button
+                      type="button"
+                      class="project-card-trigger open-detail-btn"
+                      data-title="SalinDiwa"
+                      data-category="Web Application"
+                      data-role="Developer"
+                      data-tech="TypeScript, CSS, PLpgSQL"
+                      data-description="SalinDiwa is a digital literary library preserving English literary works alongside their artistic Filipino translations, including documented translation decisions for readers and students."
+                      data-highlights=""
+                      data-link="https://salindiwa.lovable.app"
+                      data-link-label="Visit Live Site"
+                      data-link2="https://github.com/haczkk/salindiwa-0695e503"
+                      data-link2-label="GitHub Repo"
+                    >
+                      SalinDiwa
+                    </button>
+                  </h3>
+                  <p class="proj-subtitle">Digital Filipino Literary Library</p>
+                </div>
+              </article>
+
+              <!-- Project 2: Equipment & Room Reservation System -->
+              <article
+                class="project-item project-tone-2"
+                data-category="web software"
+              >
+                <div class="proj-thumb">
+                  <img
+                    src="assets/project-2.jpg"
+                    alt="Equipment and Room Reservation System preview"
+                  />
+                </div>
+                <div class="proj-caption">
+                  <h3>
+                    <button
+                      type="button"
+                      class="project-card-trigger open-detail-btn"
+                      data-title="Equipment and Room Reservation System"
+                      data-category="Software &amp; Web Application"
+                      data-role="Developer"
+                      data-tech="Backend: Java | Frontend: TypeScript, CSS, JavaScript"
+                      data-description="A university equipment and room reservation system built across two repositories: the core Java application (equipment-room-reservation) and a TypeScript/CSS booking dashboard (uni-booking-dash)."
+                      data-highlights=""
+                      data-link="https://github.com/haczkk/equipment-room-reservation"
+                      data-link-label="Backend Repo"
+                      data-link2="https://github.com/haczkk/uni-booking-dash"
+                      data-link2-label="Frontend Repo"
+                    >
+                      Equipment &amp; Room Reservation System
+                    </button>
+                  </h3>
+                  <p class="proj-subtitle">University Booking Application</p>
+                </div>
+              </article>
+
+              <!-- Project 3: HR Applicant System -->
+              <article
+                class="project-item project-tone-3"
+                data-category="software"
+              >
+                <div class="proj-thumb">
+                  <img
+                    src="assets/project-3.jpg"
+                    alt="HR Applicant System preview"
+                  />
+                </div>
+                <div class="proj-caption">
+                  <h3>
+                    <button
+                      type="button"
+                      class="project-card-trigger open-detail-btn"
+                      data-title="HR Applicant System"
+                      data-category="Software"
+                      data-role="UI Lead, Core Modules &amp; QA Developer"
+                      data-tech="C#"
+                      data-description="Programming 2 Capstone Final Project. A desktop application for HR recruitment and applicant management, built in C# with a focus on user interface design, database schema alignment, and quality assurance."
+                      data-highlights=""
+                      data-link="https://github.com/Reisa10/HRApplicantSystem"
+                      data-link-label="View Repository"
+                      data-link2=""
+                      data-link2-label=""
+                    >
+                      HR Applicant System
+                    </button>
+                  </h3>
+                  <p class="proj-subtitle">HR Management Application</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- WINDOW 4: ACHIEVEMENTS & EXPERIENCE -->
+        <section
+          id="window-achievements"
+          class="win11-window"
+          aria-labelledby="achievements-heading"
+        >
+          <header class="win-titlebar">
+            <div class="win-title-left">
+              <img
+                src="assets/icons/achievements.png"
+                alt=""
+                class="custom-mini-icon"
+              />
+              <span class="win-title">Achievements &amp; Experience</span>
+            </div>
+            <div class="win-controls">
+              <button
+                type="button"
+                class="win-ctrl btn-close"
+                aria-label="Close Achievements"
+                title="Close"
+              >
+                &times;
+              </button>
+            </div>
+          </header>
+
+          <div class="win-body">
+            <div class="achievements-split">
+              <!-- Left Column: Education & Honors -->
+              <div class="ach-column">
+                <h2 id="achievements-heading" class="win-h2">
+                  Education &amp; Honors
+                </h2>
+                <ul class="achievement-list">
+                  <li class="mica-card ach-card">
+                    <div class="ach-top">
+                      <span class="ach-level">Tertiary Education</span>
+                      <span class="ach-year"
+                        >2025 &ndash; Present (Expected 2029)</span
+                      >
+                    </div>
+                    <h3>Bachelor of Science in Information Technology</h3>
+                    <p class="win-text-sm">
+                      Polytechnic University of the Philippines, San Pedro
+                      Campus
+                    </p>
+                    <span class="ach-badge"
+                      >President&rsquo;s Lister (1st Year)</span
+                    >
+                  </li>
+
+                  <li class="mica-card ach-card">
+                    <div class="ach-top">
+                      <span class="ach-level">Senior High School</span>
+                      <span class="ach-year">2023 &ndash; 2025</span>
+                    </div>
+                    <h3>With High Honors</h3>
+                    <p class="win-text-sm">
+                      STEM Strand &mdash; Liceo de San Pedro
+                    </p>
+                  </li>
+
+                  <li class="mica-card ach-card">
+                    <div class="ach-top">
+                      <span class="ach-level">Junior High School</span>
+                      <span class="ach-year">2019 &ndash; 2023</span>
+                    </div>
+                    <h3>With High Honors</h3>
+                    <p class="win-text-sm">
+                      Jesus the Faithful Savior Christian School Inc.
+                    </p>
+                  </li>
+
+                  <li class="mica-card ach-card">
+                    <div class="ach-top">
+                      <span class="ach-level">Elementary School</span>
+                      <span class="ach-year">2013 &ndash; 2019</span>
+                    </div>
+                    <h3>With High Honors</h3>
+                    <p class="win-text-sm">
+                      Jesus the Faithful Savior Christian School Inc.
+                    </p>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Right Column: Campus Experience -->
+              <div class="ach-column">
+                <h2 class="win-h2">Campus Experience</h2>
+                <ul class="achievement-list">
+                  <li class="mica-card exp-card">
+                    <span class="ach-level">PUP - San Pedro Campus</span>
+                    <h3>Admissions Office</h3>
+                    <p class="win-text-sm">
+                      Assisted in processing 1st-year applicants&mdash;from
+                      handling and verifying softcopy and hardcopy requirements
+                      to tagging eligible applicants as qualified for
+                      enrollment.
+                    </p>
+                  </li>
+
+                  <li class="mica-card exp-card">
+                    <span class="ach-level">PUP - San Pedro Campus</span>
+                    <h3>Computer Laboratory Department</h3>
+                    <p class="win-text-sm">
+                      Handled campus equipment inventory&mdash;troubleshooting
+                      hardware and devices to restore working units and
+                      conducting campus equipment inventory audits.
+                    </p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- WINDOW 5: CONTACT -->
+        <section
+          id="window-contact"
+          class="win11-window"
+          aria-labelledby="contact-heading"
+        >
+          <header class="win-titlebar">
+            <div class="win-title-left">
+              <img
+                src="assets/icons/contact.png"
+                alt=""
+                class="custom-mini-icon"
+              />
+              <span class="win-title">Contact Hans</span>
+            </div>
+            <div class="win-controls">
+              <button
+                type="button"
+                class="win-ctrl btn-close"
+                aria-label="Close Contact"
+                title="Close"
+              >
+                &times;
+              </button>
+            </div>
+          </header>
+
+          <div class="win-body contact-split">
+            <aside class="contact-info">
+              <h2 id="contact-heading" class="win-h2">Contact Information</h2>
+              <p class="win-text-sm">
+                Open to academic collaborations, group projects, and future BSIT
+                internships.
+              </p>
+
+              <div class="mica-card">
+                <span class="field-label">Email Address</span>
+                <div class="copy-box">
+                  <a href="mailto:cagaanan.hans@gmail.com" id="email-display"
+                    >cagaanan.hans@gmail.com</a
+                  >
+                  <button
+                    type="button"
+                    id="copy-email-btn"
+                    class="win-btn win-btn-sm"
+                  >
+                    Copy
+                  </button>
+                </div>
+              </div>
+
+              <div class="mica-card">
+                <span class="field-label">Social Profiles</span>
+                <div class="social-pills">
+                  <a
+                    href="https://github.com/haczkk"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="win-pill"
+                  >
+                    GitHub &#8599;
+                  </a>
+                  <a
+                    href="https://www.facebook.com/hans.caga.anan"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="win-pill"
+                  >
+                    Facebook &#8599;
+                  </a>
+                </div>
+              </div>
+            </aside>
+
+            <form id="contact-form" class="win-form" novalidate>
+              <div class="input-group">
+                <label for="c-name">Full Name</label>
+                <input
+                  type="text"
+                  id="c-name"
+                  name="name"
+                  autocomplete="name"
+                  aria-describedby="err-name"
+                  placeholder="Juan Dela Cruz"
+                  required
+                />
+                <small class="err-txt" id="err-name" aria-live="polite"></small>
+              </div>
+              <div class="input-group">
+                <label for="c-email">Email Address</label>
+                <input
+                  type="email"
+                  id="c-email"
+                  name="email"
+                  autocomplete="email"
+                  aria-describedby="err-email"
+                  placeholder="juan@example.com"
+                  required
+                />
+                <small
+                  class="err-txt"
+                  id="err-email"
+                  aria-live="polite"
+                ></small>
+              </div>
+              <div class="input-group">
+                <label for="c-msg">Message</label>
+                <textarea
+                  id="c-msg"
+                  name="message"
+                  aria-describedby="err-msg"
+                  rows="3"
+                  placeholder="Write your message here..."
+                  required
+                ></textarea>
+                <small class="err-txt" id="err-msg" aria-live="polite"></small>
+              </div>
+              <button type="submit" class="win-btn win-btn-primary">
+                Send Message
+              </button>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <!-- DESKTOP COPYRIGHT -->
+      <p class="desktop-copyright">
+        &copy; <span id="copyright-year">2026</span> Hans Uriel V. Caga-anan.
+        All rights reserved.
+      </p>
+    </main>
+
+    <!-- ================= WINDOWS 11 START MENU ================= -->
+    <section id="start-menu" class="start-menu" aria-label="Start Menu" hidden>
+      <div class="start-search-wrap">
+        <input
+          type="search"
+          id="start-search-input"
+          placeholder="Search apps (About, Skills, Projects...)"
+          aria-label="Search portfolio apps"
+        />
+      </div>
+
+      <div class="start-section-header">
+        <span>Pinned Apps</span>
+        <button type="button" id="open-all-btn" class="link-btn">
+          Open All
+        </button>
+      </div>
+
+      <div class="start-apps-grid" id="start-apps-grid">
+        <button
+          type="button"
+          class="start-app"
+          data-open="window-profile"
+          data-keywords="about profile me bio home"
+        >
+          <img src="assets/icons/about.png" alt="" class="custom-start-icon" />
+          <span>About</span>
+        </button>
+        <button
+          type="button"
+          class="start-app"
+          data-open="window-skills"
+          data-keywords="skills html css js programming database ai"
+        >
+          <img src="assets/icons/skills.png" alt="" class="custom-start-icon" />
+          <span>Skills</span>
+        </button>
+        <button
+          type="button"
+          class="start-app"
+          data-open="window-projects"
+          data-keywords="projects portfolio web software oop sql"
+        >
+          <img
+            src="assets/icons/projects.png"
+            alt=""
+            class="custom-start-icon"
+          />
+          <span>Projects</span>
+        </button>
+        <button
+          type="button"
+          class="start-app"
+          data-open="window-achievements"
+          data-keywords="achievements awards certificates honors"
+        >
+          <img
+            src="assets/icons/achievements.png"
+            alt=""
+            class="custom-start-icon"
+          />
+          <span>Achievements</span>
+        </button>
+        <button
+          type="button"
+          class="start-app"
+          data-open="window-contact"
+          data-keywords="contact email message social"
+        >
+          <img
+            src="assets/icons/contact.png"
+            alt=""
+            class="custom-start-icon"
+          />
+          <span>Contact</span>
+        </button>
+      </div>
+
+      <footer class="start-footer">
+        <div class="start-user">
+          <span>Hans Uriel V. Caga-anan &bull; BSIT 2nd Yr</span>
+        </div>
+        <button type="button" id="start-theme-btn" class="win-btn win-btn-sm">
+          Toggle Theme
+        </button>
+      </footer>
+    </section>
+
+    <!-- ================= WINDOWS 11 TASKBAR ================= -->
+    <div class="win11-taskbar">
+      <div class="taskbar-left desktop-only" aria-hidden="true"></div>
+
+      <nav class="taskbar-center" aria-label="Windows 11 Taskbar Navigation">
+        <button
+          type="button"
+          id="start-btn"
+          class="tb-btn start-btn"
+          aria-label="Open Start Menu"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" class="win11-logo" aria-hidden="true">
+            <rect x="2" y="2" width="9" height="9" rx="1"></rect>
+            <rect x="13" y="2" width="9" height="9" rx="1"></rect>
+            <rect x="2" y="13" width="9" height="9" rx="1"></rect>
+            <rect x="13" y="13" width="9" height="9" rx="1"></rect>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="taskbar-search-btn"
+          class="tb-search-pill desktop-only"
+          aria-label="Search portfolio"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search</span>
+        </button>
+
+        <button
+          type="button"
+          class="tb-app"
+          data-open="window-profile"
+          title="About"
+        >
+          <img
+            src="assets/icons/about.png"
+            alt=""
+            class="custom-taskbar-icon"
+          />
+          <span class="tb-indicator"></span>
+        </button>
+        <button
+          type="button"
+          class="tb-app"
+          data-open="window-skills"
+          title="Skills"
+        >
+          <img
+            src="assets/icons/skills.png"
+            alt=""
+            class="custom-taskbar-icon"
+          />
+          <span class="tb-indicator"></span>
+        </button>
+        <button
+          type="button"
+          class="tb-app"
+          data-open="window-projects"
+          title="Projects"
+        >
+          <img
+            src="assets/icons/projects.png"
+            alt=""
+            class="custom-taskbar-icon"
+          />
+          <span class="tb-indicator"></span>
+        </button>
+        <button
+          type="button"
+          class="tb-app"
+          data-open="window-achievements"
+          title="Achievements"
+        >
+          <img
+            src="assets/icons/achievements.png"
+            alt=""
+            class="custom-taskbar-icon"
+          />
+          <span class="tb-indicator"></span>
+        </button>
+        <button
+          type="button"
+          class="tb-app"
+          data-open="window-contact"
+          title="Contact"
+        >
+          <img
+            src="assets/icons/contact.png"
+            alt=""
+            class="custom-taskbar-icon"
+          />
+          <span class="tb-indicator"></span>
+        </button>
+      </nav>
+
+      <div class="taskbar-right">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="tb-tray-btn"
+          aria-label="Toggle Dark and Light Mode"
+          title="Switch Theme"
+        >
+          <svg
+            class="icon-sun"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+          </svg>
+          <svg
+            class="icon-moon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <div class="tray-clock">
+          <time id="tray-time"></time>
+          <span id="tray-date"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PROJECT DETAILS MODAL ================= -->
+    <div
+      id="project-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      hidden
+    >
+      <div class="win11-window modal-box">
+        <header class="win-titlebar">
+          <div class="win-title-left">
+            <img
+              src="assets/icons/projects.png"
+              alt=""
+              class="custom-mini-icon"
+            />
+            <span class="win-title">Project Properties</span>
+          </div>
+          <div class="win-controls">
+            <button
+              type="button"
+              id="modal-close"
+              class="win-ctrl btn-close"
+              aria-label="Close Project Details"
+            >
+              &times;
+            </button>
+          </div>
+        </header>
+        <div class="win-body">
+          <span id="modal-cat" class="proj-cat">Category</span>
+          <h2 id="modal-title" class="win-h2">Project Title</h2>
+          <p class="win-text-sm">
+            <strong>Role:</strong> <span id="modal-role"></span>
+          </p>
+          <p class="win-text-sm">
+            <strong>Languages:</strong> <span id="modal-tech"></span>
+          </p>
+          <p id="modal-desc" class="win-text"></p>
+          <ul id="modal-highlights" class="modal-highlights" hidden></ul>
+          <div class="modal-actions">
+            <a
+              id="modal-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="win-btn win-btn-primary"
+            >
+              View Repository
+            </a>
+            <a
+              id="modal-link-2"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="win-btn"
+              hidden
+            >
+              Secondary Link
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Windows 11 Notification Toast -->
+    <div
+      id="win-toast"
+      class="win-toast"
+      role="status"
+      aria-live="polite"
+    ></div>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script src="script.js"></script>
+  </body>
+</html>
