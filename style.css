@@ -1952,4 +1952,48 @@ textarea:focus-visible {
     padding-top: 8px;
     border-top: 1px solid var(--border-card);
   }
+
+  /* Compact taskbar so the date and time are never cropped */
+  .win11-taskbar {
+    padding: 0 8px;
+  }
+
+  .taskbar-center {
+    gap: 2px;
+  }
+
+  .tb-btn,
+  .tb-app {
+    width: 36px;
+  }
+
+  .taskbar-right {
+    gap: 4px;
+  }
+
+  .tb-tray-btn {
+    width: 28px;
+  }
+
+  .tray-clock {
+    font-size: 0.7rem;
+    white-space: nowrap;
+  }
+}
+
+/* Very small phones (e.g. 360px wide and below) */
+@media (max-width: 380px) {
+  .tb-btn,
+  .tb-app {
+    width: 32px;
+  }
+
+  .custom-taskbar-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .tray-clock {
+    font-size: 0.65rem;
+  }
 }
