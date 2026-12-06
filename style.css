@@ -1487,29 +1487,6 @@ textarea:focus-visible {
     transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.tb-search-pill {
-  height: 32px;
-  padding: 0 14px;
-  border-radius: 999px;
-  border: 1px solid var(--border-win);
-  background: var(--mica-card);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  cursor: pointer;
-  margin-right: 4px;
-  transition:
-    background-color var(--theme-speed),
-    border-color var(--theme-speed),
-    color var(--theme-speed);
-}
-.tb-search-pill svg {
-  width: 14px;
-  height: 14px;
-}
-
 .tb-indicator {
   position: absolute;
   bottom: 2px;

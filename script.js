@@ -548,7 +548,6 @@ function initResponsiveWindowReset() {
  */
 function initStartMenu() {
   const startBtn = document.getElementById("start-btn");
-  const searchBtn = document.getElementById("taskbar-search-btn");
   const startMenu = document.getElementById("start-menu");
   const searchInput = document.getElementById("start-search-input");
   const startApps = document.querySelectorAll(".start-app");
@@ -573,13 +572,6 @@ function initStartMenu() {
     e.stopPropagation();
     toggleStart();
   });
-
-  if (searchBtn) {
-    searchBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      toggleStart(true);
-    });
-  }
 
   searchInput.addEventListener("input", () => {
     const query = searchInput.value.trim().toLowerCase();
