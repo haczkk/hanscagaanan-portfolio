@@ -1921,13 +1921,77 @@ textarea:focus-visible {
 
 /* Small Phones */
 @media (max-width: 560px) {
-  .profile-card-left {
-    grid-template-columns: 1fr;
+  /* About window: small photo beside the greeting, then bio, facts, buttons.
+     The two wrapper elements use display: contents so their children can be
+     re-ordered on the grid without changing the HTML. */
+  .profile-grid {
+    grid-template-columns: 96px 1fr;
+    grid-template-areas:
+      "photo name"
+      "photo role"
+      "bio bio"
+      "specs specs"
+      "nav nav";
+    column-gap: 14px;
+    row-gap: 0;
+    padding: 18px;
+  }
+
+  .profile-card-left,
+  .profile-main {
+    display: contents;
+  }
+
+  .avatar-box {
+    grid-area: photo;
+  }
+
+  .portrait-img {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+  }
+
+  .editorial-name {
+    grid-area: name;
+    align-self: end;
+    font-size: 1.2rem;
+    margin: 0 0 2px;
+  }
+
+  .editorial-role {
+    grid-area: role;
+    align-self: start;
+    font-size: 0.88rem;
+    margin: 0;
+  }
+
+  .profile-main .win-text {
+    grid-area: bio;
+    margin-top: 16px;
+    font-size: 0.9rem;
+    line-height: 1.55;
   }
 
   .device-specs {
-    padding-top: 8px;
-    border-top: 1px solid var(--border-card);
+    grid-area: specs;
+    margin-top: 16px;
+    padding: 12px 14px;
+    background: var(--mica-card);
+    border: 1px solid var(--border-win);
+    border-radius: 12px;
+  }
+
+  .quick-nav-btns {
+    grid-area: nav;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 16px;
+  }
+
+  .pill-action {
+    justify-content: center;
+    text-align: center;
   }
 
   /* Compact taskbar so the date and time are never cropped */
