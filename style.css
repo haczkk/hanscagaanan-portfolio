@@ -1925,7 +1925,7 @@ textarea:focus-visible {
      The two wrapper elements use display: contents so their children can be
      re-ordered on the grid without changing the HTML. */
   .profile-grid {
-    grid-template-columns: 96px 1fr;
+    grid-template-columns: 88px 1fr;
     grid-template-areas:
       "photo name"
       "photo role"
@@ -1947,8 +1947,8 @@ textarea:focus-visible {
   }
 
   .portrait-img {
-    width: 96px;
-    height: 96px;
+    width: 88px;
+    height: 88px;
     border-radius: 50%;
   }
 
@@ -1962,7 +1962,7 @@ textarea:focus-visible {
   .editorial-role {
     grid-area: role;
     align-self: start;
-    font-size: 0.88rem;
+    font-size: 0.8rem;
     margin: 0;
   }
 
@@ -2024,6 +2024,24 @@ textarea:focus-visible {
 
 /* Very small phones (e.g. 360px wide and below) */
 @media (max-width: 380px) {
+  .profile-grid {
+    grid-template-columns: 76px 1fr;
+    column-gap: 12px;
+  }
+
+  .portrait-img {
+    width: 76px;
+    height: 76px;
+  }
+
+  .editorial-name {
+    font-size: 1.1rem;
+  }
+
+  .editorial-role {
+    font-size: 0.76rem;
+  }
+
   .tb-btn,
   .tb-app {
     width: 32px;
