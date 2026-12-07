@@ -858,37 +858,38 @@ textarea:focus-visible {
 
 .profile-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
+  grid-template-columns: 120px 1fr;
+  grid-template-areas:
+    "photo name"
+    "photo role"
+    "bio bio"
+    "specs specs"
+    "nav nav";
+  column-gap: 20px;
+  row-gap: 0;
   padding: 22px 28px;
   align-items: start;
   background-size: 16px 16px;
 }
 
-.profile-card-left {
-  background: var(--mica-card);
-  border: 1px solid var(--border-win);
-  border-radius: 12px;
-  padding: 14px;
-  display: grid;
-  grid-template-columns: 165px 1fr;
-  gap: 22px;
-  align-items: center;
-  transition:
-    background-color var(--theme-speed),
-    border-color var(--theme-speed);
+/* These wrappers only group content; display: contents lets their children
+   sit directly on the .profile-grid areas (photo, name, role, bio, specs, nav). */
+.profile-card-left,
+.profile-main {
+  display: contents;
 }
 
 .avatar-box {
+  grid-area: photo;
   display: flex;
   flex-direction: column;
 }
 
 .portrait-img {
-  width: 100%;
-  height: auto;
+  width: 120px;
+  height: 120px;
   aspect-ratio: 1 / 1;
-  border-radius: 12px;
+  border-radius: 50%;
   display: block;
   border: none;
   object-fit: cover;
@@ -897,48 +898,72 @@ textarea:focus-visible {
   transition: box-shadow var(--theme-speed);
 }
 
+/* Quick facts card: Degree, City and Status sit side by side as tiles,
+   with the longer School line underneath. */
 .device-specs {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
+  grid-area: specs;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px 0;
+  margin-top: 18px;
+  padding: 16px 20px;
+  background: var(--mica-card);
+  border: 1px solid var(--border-win);
+  border-radius: 14px;
   font-size: 0.8rem;
+  transition:
+    background-color var(--theme-speed),
+    border-color var(--theme-speed);
 }
 
 .device-specs div {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
-  border-bottom: 1px solid var(--border-card);
-  padding-bottom: 5px;
+  gap: 4px;
+  padding: 0 16px;
 }
 
-.device-specs div:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
+.device-specs div:first-child {
+  padding-left: 0;
+}
+
+/* School is second in the HTML but shown on its own row at the bottom */
+.device-specs div:nth-child(2) {
+  order: 4;
+  grid-column: 1 / -1;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--border-card);
+}
+
+/* Thin dividers between the Degree | City | Status tiles */
+.device-specs div:nth-child(3),
+.device-specs div:nth-child(4) {
+  border-left: 1px solid var(--border-card);
 }
 
 .device-specs dt {
-  color: var(--text-muted);
   flex-shrink: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 
 .device-specs dd {
-  font-weight: 500;
-  text-align: right;
+  font-size: 0.92rem;
+  font-weight: 600;
   line-height: 1.35;
 }
 
-.profile-main {
-  padding-top: 0;
-}
-
 .editorial-name {
-  font-size: clamp(1.5rem, 2.2vw, 1.95rem);
+  grid-area: name;
+  align-self: end;
+  font-size: clamp(1.4rem, 2vw, 1.7rem);
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.2;
-  margin-bottom: 8px;
+  margin: 0 0 4px;
 }
 
 .editorial-name .accent-blue {
@@ -951,9 +976,11 @@ textarea:focus-visible {
 }
 
 .editorial-role {
+  grid-area: role;
+  align-self: start;
   font-size: 0.98rem;
   color: var(--text-main);
-  margin-bottom: 14px;
+  margin: 0;
 }
 
 .editorial-role em {
@@ -962,16 +989,19 @@ textarea:focus-visible {
 }
 
 .profile-main .win-text {
+  grid-area: bio;
+  margin-top: 18px;
   font-size: 0.92rem;
   line-height: 1.65;
   max-width: none;
 }
 
 .quick-nav-btns {
+  grid-area: nav;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 20px;
+  margin-top: 18px;
 }
 
 .pill-action {
@@ -1926,69 +1956,75 @@ textarea:focus-visible {
 
 /* Small Phones */
 @media (max-width: 560px) {
-  /* About window: small photo beside the greeting, then bio, facts, buttons.
-     The two wrapper elements use display: contents so their children can be
-     re-ordered on the grid without changing the HTML. */
+  /* About window on phones: smaller photo and text, 2x2 button grid.
+     The layout itself (photo / name / bio / facts / buttons) is shared with
+     desktop; see the .profile-grid rules in the Content Layouts section. */
   .profile-grid {
     grid-template-columns: 88px 1fr;
-    grid-template-areas:
-      "photo name"
-      "photo role"
-      "bio bio"
-      "specs specs"
-      "nav nav";
     column-gap: 14px;
-    row-gap: 0;
     padding: 18px;
-  }
-
-  .profile-card-left,
-  .profile-main {
-    display: contents;
-  }
-
-  .avatar-box {
-    grid-area: photo;
   }
 
   .portrait-img {
     width: 88px;
     height: 88px;
-    border-radius: 50%;
   }
 
   .editorial-name {
-    grid-area: name;
-    align-self: end;
     font-size: 1.2rem;
     margin: 0 0 2px;
   }
 
   .editorial-role {
-    grid-area: role;
-    align-self: start;
     font-size: 0.8rem;
-    margin: 0;
   }
 
   .profile-main .win-text {
-    grid-area: bio;
     margin-top: 16px;
     font-size: 0.9rem;
     line-height: 1.55;
   }
 
+  /* Facts card on phones: a simple label | value list */
   .device-specs {
-    grid-area: specs;
+    grid-template-columns: 1fr;
+    gap: 0;
     margin-top: 16px;
-    padding: 12px 14px;
-    background: var(--mica-card);
-    border: 1px solid var(--border-win);
-    border-radius: 12px;
+    padding: 4px 14px;
+  }
+
+  .device-specs div,
+  .device-specs div:nth-child(2),
+  .device-specs div:nth-child(3),
+  .device-specs div:nth-child(4) {
+    order: 0;
+    grid-column: auto;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border: none;
+    border-bottom: 1px solid var(--border-card);
+  }
+
+  .device-specs div:last-child {
+    border-bottom: none;
+  }
+
+  .device-specs dt {
+    font-size: 0.8rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .device-specs dd {
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-align: right;
   }
 
   .quick-nav-btns {
-    grid-area: nav;
     display: grid;
     grid-template-columns: 1fr 1fr;
     margin-top: 16px;
