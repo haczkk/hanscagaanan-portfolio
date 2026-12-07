@@ -865,9 +865,9 @@ textarea:focus-visible {
     "bio bio"
     "specs specs"
     "nav nav";
-  column-gap: 20px;
+  column-gap: 24px;
   row-gap: 0;
-  padding: 22px 28px;
+  padding: 18px 28px;
   align-items: start;
   background-size: 16px 16px;
 }
@@ -904,9 +904,9 @@ textarea:focus-visible {
   grid-area: specs;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px 0;
-  margin-top: 18px;
-  padding: 16px 20px;
+  gap: 12px 0;
+  margin-top: 14px;
+  padding: 14px 20px;
   background: var(--mica-card);
   border: 1px solid var(--border-win);
   border-radius: 14px;
@@ -932,7 +932,7 @@ textarea:focus-visible {
 .device-specs div:nth-child(2) {
   order: 4;
   grid-column: 1 / -1;
-  padding: 14px 0 0;
+  padding: 10px 0 0;
   border-top: 1px solid var(--border-card);
 }
 
@@ -959,11 +959,11 @@ textarea:focus-visible {
 .editorial-name {
   grid-area: name;
   align-self: end;
-  font-size: clamp(1.4rem, 2vw, 1.7rem);
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.2;
-  margin: 0 0 4px;
+  margin: 0 0 6px;
 }
 
 .editorial-name .accent-blue {
@@ -978,7 +978,7 @@ textarea:focus-visible {
 .editorial-role {
   grid-area: role;
   align-self: start;
-  font-size: 0.98rem;
+  font-size: 1.08rem;
   color: var(--text-main);
   margin: 0;
 }
@@ -990,7 +990,7 @@ textarea:focus-visible {
 
 .profile-main .win-text {
   grid-area: bio;
-  margin-top: 18px;
+  margin-top: 14px;
   font-size: 0.92rem;
   line-height: 1.65;
   max-width: none;
@@ -1001,7 +1001,7 @@ textarea:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 18px;
+  margin-top: 14px;
 }
 
 .pill-action {
