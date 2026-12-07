@@ -858,7 +858,7 @@ textarea:focus-visible {
 
 .profile-grid {
   display: grid;
-  grid-template-columns: 120px 1fr;
+  grid-template-columns: 132px 1fr;
   grid-template-areas:
     "photo name"
     "photo role"
@@ -886,8 +886,8 @@ textarea:focus-visible {
 }
 
 .portrait-img {
-  width: 120px;
-  height: 120px;
+  width: 132px;
+  height: 132px;
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   display: block;
@@ -959,11 +959,11 @@ textarea:focus-visible {
 .editorial-name {
   grid-area: name;
   align-self: end;
-  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.2;
-  margin: 0 0 6px;
+  margin: 0 0 8px;
 }
 
 .editorial-name .accent-blue {
@@ -978,7 +978,7 @@ textarea:focus-visible {
 .editorial-role {
   grid-area: role;
   align-self: start;
-  font-size: 1.08rem;
+  font-size: 1.2rem;
   color: var(--text-main);
   margin: 0;
 }
