@@ -1976,12 +1976,12 @@ textarea:focus-visible {
 
   /* Text scales with the screen width so it fills the space beside the photo */
   .editorial-name {
-    font-size: clamp(1.05rem, 4.6vw, 1.5rem);
+    font-size: clamp(1.1rem, 5.5vw, 1.55rem);
     margin: 0 0 4px;
   }
 
   .editorial-role {
-    font-size: clamp(0.72rem, 3.2vw, 0.92rem);
+    font-size: clamp(0.78rem, 3.6vw, 0.95rem);
   }
 
   .profile-main .win-text {
@@ -2071,21 +2071,21 @@ textarea:focus-visible {
 /* Very small phones (e.g. 360px wide and below) */
 @media (max-width: 380px) {
   .profile-grid {
-    grid-template-columns: 76px 1fr;
+    grid-template-columns: 84px 1fr;
     column-gap: 12px;
   }
 
   .portrait-img {
-    width: 76px;
-    height: 76px;
+    width: 84px;
+    height: 84px;
   }
 
   .editorial-name {
-    font-size: clamp(1rem, 4.4vw, 1.2rem);
+    font-size: clamp(1rem, 5.6vw, 1.4rem);
   }
 
   .editorial-role {
-    font-size: 0.72rem;
+    font-size: clamp(0.72rem, 3.8vw, 0.9rem);
   }
 
   .tb-btn,
