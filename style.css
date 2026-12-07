@@ -945,6 +945,11 @@ textarea:focus-visible {
   color: inherit;
 }
 
+/* Keeps "Caga-anan" together instead of breaking after the hyphen */
+.editorial-name .nowrap {
+  white-space: nowrap;
+}
+
 .editorial-role {
   font-size: 0.98rem;
   color: var(--text-main);
