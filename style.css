@@ -1960,23 +1960,28 @@ textarea:focus-visible {
      The layout itself (photo / name / bio / facts / buttons) is shared with
      desktop; see the .profile-grid rules in the Content Layouts section. */
   .profile-grid {
-    grid-template-columns: 88px 1fr;
+    grid-template-columns: 96px 1fr;
     column-gap: 14px;
     padding: 18px;
   }
 
-  .portrait-img {
-    width: 88px;
-    height: 88px;
+  .avatar-box {
+    align-self: center;
   }
 
+  .portrait-img {
+    width: 96px;
+    height: 96px;
+  }
+
+  /* Text scales with the screen width so it fills the space beside the photo */
   .editorial-name {
-    font-size: 1.2rem;
-    margin: 0 0 2px;
+    font-size: clamp(1.05rem, 4.6vw, 1.5rem);
+    margin: 0 0 4px;
   }
 
   .editorial-role {
-    font-size: 0.8rem;
+    font-size: clamp(0.72rem, 3.2vw, 0.92rem);
   }
 
   .profile-main .win-text {
@@ -2076,11 +2081,11 @@ textarea:focus-visible {
   }
 
   .editorial-name {
-    font-size: 1.1rem;
+    font-size: clamp(1rem, 4.4vw, 1.2rem);
   }
 
   .editorial-role {
-    font-size: 0.76rem;
+    font-size: 0.72rem;
   }
 
   .tb-btn,
