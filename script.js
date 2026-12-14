@@ -103,6 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initClocks();
   initMusicPlayer();
   initWindowManager();
+  initSkipLink();
   initWindowDragging();
   initResponsiveWindowReset();
   initStartMenu();
@@ -460,6 +461,14 @@ function initWindowManager() {
   document.querySelectorAll(".windows-layer .win11-window").forEach((win) => {
     win.addEventListener("mousedown", () => focusWindow(win));
 
+    const minBtn = win.querySelector(".btn-minimize");
+    if (minBtn) {
+      minBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        minimizeAppWindow(win);
+      });
+    }
+
     const closeBtn = win.querySelector(".btn-close");
     if (closeBtn) {
       closeBtn.addEventListener("click", (e) => {
@@ -470,6 +479,37 @@ function initWindowManager() {
   });
 
   syncTaskbar();
+}
+
+/**
+ * "Skip to main content": brings the front-most open window into focus.
+ * If every window is closed or minimized, it opens About first.
+ */
+function initSkipLink() {
+  const link = document.querySelector(".skip-link");
+  if (!link) return;
+
+  link.addEventListener("click", (e) => {
+    e.preventDefault();
+
+    const visible = [
+      ...document.querySelectorAll(".windows-layer .win11-window.is-open"),
+    ].filter(
+      (w) =>
+        !w.classList.contains("is-minimized") &&
+        !w.classList.contains("is-closing"),
+    );
+    visible.sort(
+      (a, b) => (Number(b.style.zIndex) || 0) - (Number(a.style.zIndex) || 0),
+    );
+
+    const target = visible[0] || document.getElementById("window-profile");
+    if (!target) return;
+
+    openAppWindow(target.id);
+    target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
+  });
 }
 
 /* ==========================================================================
